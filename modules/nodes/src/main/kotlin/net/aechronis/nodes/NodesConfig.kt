@@ -236,7 +236,7 @@ data class NodesConfig(
     // ===================================
     // port configs
     // ===================================
-    val portWarpTime: Long = 10000,
+    // Port warp time is distance-based (see Port.kt). Tiers do not affect warp time yet.
 
     // default allowed groups for each town permission
     val defaultTownPermissions: Map<TownPermissions, Set<PermissionsGroup>> =
