@@ -15,7 +15,15 @@ val PORT_TIER_WARP_DIST: Map<Int, Int> = mapOf(
 )
 
 // 12 ms per block: 2500 blocks = 30s, 5000 blocks = 60s, 10000 blocks = 120s
-internal fun portWarpTimeMs(distanceBlocks: Double): Long = (distanceBlocks * 12.0).toLong()
+internal fun portWarpTimeMs(distanceBlocks: Double, tier: Int): Long {
+    val baseMs = distanceBlocks * 12.0
+    val divisor = when (tier) {
+        2 -> 1.5
+        3 -> 3.0
+        else -> 1.0
+    }
+    return (baseMs / divisor).toLong().coerceAtLeast(1L)
+}
 
 // tier -> fish produced per income period
 private val PORT_TIER_INCOME: Map<Int, Map<Material, Double>> = mapOf(

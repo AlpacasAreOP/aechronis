@@ -1,7 +1,7 @@
-/**
- * Port commands
- * /port [command]
- */
+///**
+// * Port commands
+// * /port [command]
+// */
 
 package net.aechronis.nodes.commands
 
@@ -96,11 +96,11 @@ class PortWarpCommand : NodesCommand("warp") {
                 return@addSyntax
             }
 
-            // warp time is based on distance (tiers do not affect travel time for now)
+            // warp time is based on distance, adjusted by source port tier
             val dx = (source.chunkX - dest.chunkX).toLong() * 16L
             val dz = (source.chunkZ - dest.chunkZ).toLong() * 16L
             val distanceBlocks = sqrt((dx * dx + dz * dz).toDouble())
-            val warpTimeMs = portWarpTimeMs(distanceBlocks)
+            val warpTimeMs = portWarpTimeMs(distanceBlocks, source.tier)
 
             // check port access
             if (!dest.isPublic) {
